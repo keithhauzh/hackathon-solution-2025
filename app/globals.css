@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme="light"], :root { 
+  color-scheme: light;
+  --bg-primary: #faf9f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f5f3f0;
+  --bg-accent: #f5ebe0;
+  --border-primary: #ebe7e0;
+  --border-secondary: #d6cfc4;
+  --text-primary: #4a4033;
+  --text-secondary: #7a6f5d;
+  --text-muted: #a08f7d;
+  --accent-orange: #d4916e;
+  --accent-red: #c4826e;
+  --accent-green: #8fa878;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #1a1612;
+  --bg-secondary: #2a2420;
+  --bg-tertiary: #3a342e;
+  --bg-accent: #4a3f35;
+  --border-primary: #3a342e;
+  --border-secondary: #4a4033;
+  --text-primary: #f5f3f0;
+  --text-secondary: #d6cfc4;
+  --text-muted: #a08f7d;
+  --accent-orange: #d4916e;
+  --accent-red: #c4826e;
+  --accent-green: #8fa878;
+}
+
+html, body, #__next { height: 100%; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { @apply mx-auto px-4; }
+
+.card { 
+  @apply rounded-xl border shadow-sm;
+  background: var(--bg-secondary);
+  border-color: var(--border-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.card-header { 
+  @apply p-4 border-b text-sm uppercase tracking-wide;
+  color: var(--text-secondary);
+  border-color: var(--border-primary);
+}
+.card-content { @apply p-4; }
+
+.btn { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium; }
+.btn-primary { 
+  @apply btn;
+  background: var(--accent-orange);
+  color: white;
+}
+
+.badge { 
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.table { @apply w-full text-sm; }
+.table th { 
+  @apply text-left font-medium py-2;
+  color: var(--text-secondary);
+}
+.table td { 
+  @apply py-2 border-t;
+  border-color: var(--border-primary);
+}
+
+.kpi { 
+  @apply card p-4;
+}
+.kpi .label { 
+  @apply text-xs uppercase;
+  color: var(--text-secondary);
+}
+.kpi .value { 
+  @apply text-2xl font-semibold;
+  color: var(--text-primary);
+}
